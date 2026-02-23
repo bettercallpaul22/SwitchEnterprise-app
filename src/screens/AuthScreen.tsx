@@ -48,8 +48,7 @@ const AuthScreen: React.FC = () => {
   };
 
   const handleForgotPassword = () => {
-    // TODO: Navigate to forgot password screen
-    console.log('Forgot password');
+    navigation.navigate('ForgotPassword' as never);
   };
 
   return (
