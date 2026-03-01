@@ -7,6 +7,9 @@ import SplashScreen from '../screens/SplashScreen';
 import AuthScreen from '../screens/AuthScreen';
 import LoginScreen from '../screens/LoginScreen';
 import RegisterScreen from '../screens/RegisterScreen';
+import VerificationMethodScreen from '../screens/VerificationMethodScreen';
+import ForgotPasswordScreen from '../screens/ForgotPasswordScreen';
+import ChangePasswordScreen from '../screens/ChangePasswordScreen';
 import HomeScreen from '../screens/HomeScreen';
 
 // Stack navigator
@@ -25,12 +28,20 @@ const UnauthenticatedStack = () => (
     <Stack.Screen name="Auth" component={AuthScreen} />
     <Stack.Screen name="Login" component={LoginScreen} />
     <Stack.Screen name="Register" component={RegisterScreen} />
+    <Stack.Screen
+      name="VerificationMethod"
+      component={VerificationMethodScreen}
+    />
+    <Stack.Screen name="ForgotPassword" component={ForgotPasswordScreen} />
+    <Stack.Screen name="ChangePassword" component={ChangePasswordScreen} />
   </Stack.Navigator>
 );
 
 // Main app navigator
 const AppNavigator: React.FC = () => {
-  const { isAuthenticated, isLoading } = useSelector((state: RootState) => state.auth);
+  const { isAuthenticated, isLoading } = useSelector(
+    (state: RootState) => state.auth,
+  );
   const [showInitialSplash, setShowInitialSplash] = useState(true);
 
   useEffect(() => {
